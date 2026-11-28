@@ -8,11 +8,11 @@ class Humanload < Formula
 
   # brew audit refuses url and sha256 inside on_arm / on_intel: an explicit condition is the accepted form.
   if Hardware::CPU.arm?
-    url "https://github.com/cmdai-hq/homebrew-tap/releases/download/v0.9.0/humanload_0.9.0_darwin_arm64.tar.gz"
-    sha256 "519dfd9aa2779f5118976206d5c02a2a465917dc312948ad2ba8abd5d3a01526"
+    url "https://github.com/cmdai-hq/homebrew-tap/releases/download/v0.10.0/humanload_0.10.0_darwin_arm64.tar.gz"
+    sha256 "5b3ed3b5109e796295cc654b441c321071c7ea1efe652fe2e234da2294a4c196"
   else
-    url "https://github.com/cmdai-hq/homebrew-tap/releases/download/v0.9.0/humanload_0.9.0_darwin_amd64.tar.gz"
-    sha256 "7a481a33dc72ad48e4a383b70fbf7abde5cf72176c59b74ea36565ddacdcf41c"
+    url "https://github.com/cmdai-hq/homebrew-tap/releases/download/v0.10.0/humanload_0.10.0_darwin_amd64.tar.gz"
+    sha256 "d1c44195219346680b24b939efd9c491826d619932eeb894f8debbf35b712b49"
   end
 
   def install
