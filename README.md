@@ -1,6 +1,6 @@
 # cmdai-hq Homebrew tap
 
-Homebrew formulae for [cmdai-hq](https://github.com/cmdai-hq) projects.
+Homebrew formulae and casks for [cmdai-hq](https://github.com/cmdai-hq) projects.
 
 ## Busy Crew
 
@@ -17,25 +17,28 @@ Report problems with Busy Crew itself in [its repository](https://github.com/cmd
 
 ## Humanload (closed beta)
 
-The Humanload Collector counts the work of supervising Claude Code on your Mac. When you pair the Mac,
-it sends Counts to `app.humanload.eu`. Your Evening note stays on the Mac unless you turn on note sync.
-
-You need an invitation and macOS 26 (Tahoe) or later. Homebrew installs the command-line Collector.
-The Apple silicon build has an ad hoc signature. The Intel build is unsigned. Neither Homebrew build
-is notarized by Apple.
-
-Use the full formula name so Homebrew trusts this formula alone.
+Humanload is a menu bar app for **Apple silicon Macs running macOS 26 (Tahoe) or later**.
+You need a beta invitation to pair your Mac. The Collector sends Counts after pairing.
+Your Evening note stays on your Mac unless you enable sync.
 
 ```sh
-brew install cmdai-hq/tap/humanload
-humanload setup
+brew install --cask \
+  cmdai-hq/tap/humanload
 ```
 
-If you skipped pairing during setup, run `humanload login` when you are ready. Sign in with your invited
-address. Enter the connection code from your terminal on the **Pair this Mac’s Collector** page.
+The cask installs the signed and notarized app from the Apple silicon DMG. Open **Humanload**
+in **Applications** to finish setup and pair your Mac. The app checks for updates through Sparkle.
 
-Use `brew upgrade humanload` for updates. Before `brew uninstall humanload`, run `humanload uninstall`
-while online to revoke this Mac and remove the Claude Code hooks, both LaunchAgents and the Keychain key.
+### Moving from the old formula
 
-See the [installation guide](https://docs.humanload.dev/install-the-collector/) for the full walkthrough.
-Report problems privately to the person who invited you.
+1. Before opening the app, check that all Counts have arrived, including today's. If the terminal
+   Collector is paired, run `humanload uninstall` while online. Confirm revocation and keep local history.
+2. Open Humanload. If offered, choose **Switch to App**. Pair again and choose **Only New Days**
+   if your earlier days are already on the service.
+3. Once the app works, run `brew uninstall --formula humanload` to remove the old binary.
+   Manage the Collector from the app only. Running the old CLI after switching can break pairing.
+
+### Removing the app
+
+Choose **Remove Humanload** in the menu bar and finish removal while online to revoke the pairing
+and remove the hooks and background jobs. Quit the app, then run `brew uninstall --cask humanload`.
