@@ -24,8 +24,10 @@ Your Evening note stays on your Mac unless you enable sync.
 If you already use the terminal Collector, [start with the migration steps](#moving-from-the-old-formula).
 Homebrew won't transfer an existing pairing automatically.
 
+Already using Humanload.app? [Update the installed app](#updating-the-app).
+
 **Choose one installation method.** Open the signed DMG from your invitation and drag Humanload into
-Applications, or install the same app with Homebrew. If Humanload is already in Applications, skip installation.
+Applications, or use the following command once your invitation confirms Homebrew is available.
 
 ```sh
 brew install --cask \
@@ -34,7 +36,24 @@ brew install --cask \
 
 Using the [full cask name](https://docs.brew.sh/Tap-Trust#installing-from-a-tap) trusts only this cask.
 Both methods install the same signed and notarized app. For a first installation, open **Humanload**
-in **Applications** to finish setup and pair your Mac. The app checks for updates through Sparkle.
+in **Applications** to finish setup and pair your Mac.
+
+### Updating the app
+
+After pairing, both the DMG and Homebrew installs check for updates through Sparkle.
+Choose **Check for Updates…** in the Humanload menu when available.
+
+If you installed from a DMG and the beta team gives you a newer signed DMG, choose **Quit Humanload**.
+Open the new DMG, drag Humanload to **Applications** in the Finder sidebar and choose **Replace**.
+Eject the disk image and reopen Humanload from **Applications**. Your pairing stays in place.
+Skip the formula migration below. **Remove Humanload…** would revoke your pairing.
+
+### Connecting your agents
+
+Connecting Claude Code or Codex is optional. Humanload uses each client's default configuration.
+Updating the app connects nothing. Look under **My agents** in the Humanload menu for detected
+clients. Choose **Connect…** or **Sign In…** when offered, follow the browser prompts and restart
+any open session of that client.
 
 ### Moving from the old formula
 
@@ -65,4 +84,5 @@ If removal fails, retry it before continuing. Once it succeeds, quit the app.
 - Homebrew install — run `brew uninstall --cask humanload`.
 - Manual install — move Humanload from Applications to the Trash.
 
-Your local history stays on this Mac.
+Your local history stays on this Mac. Removing the app leaves agent connections in place.
+Follow the separate instructions shown during removal to disconnect an agent.
