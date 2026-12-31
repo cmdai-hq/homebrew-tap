@@ -20,9 +20,11 @@ Report problems with Busy Crew itself in [its repository](https://github.com/cmd
 The Humanload Collector counts the work of supervising Claude Code on your Mac. When you pair the Mac,
 it sends Counts to `app.humanload.eu`. Your Evening note stays on the Mac unless you turn on note sync.
 
-You need an invitation and macOS 26 (Tahoe) or later. Use the full formula name so Homebrew trusts this
-formula alone. The Apple silicon binary has an ad hoc signature. The Intel binary is unsigned.
-Neither build is notarized by Apple.
+You need an invitation and macOS 26 (Tahoe) or later. Homebrew installs the command-line Collector.
+The Apple silicon build has an ad hoc signature. The Intel build is unsigned. Neither Homebrew build
+is notarized by Apple.
+
+Use the full formula name so Homebrew trusts this formula alone.
 
 ```sh
 brew install cmdai-hq/tap/humanload
@@ -30,7 +32,7 @@ humanload setup
 ```
 
 If you skipped pairing during setup, run `humanload login` when you are ready. Sign in with your invited
-address. Enter the connection code from your terminal on the **Pair a Device** page.
+address. Enter the connection code from your terminal on the **Pair this Mac’s Collector** page.
 
 Use `brew upgrade humanload` for updates. Before `brew uninstall humanload`, run `humanload uninstall`
 while online to revoke this Mac and remove the Claude Code hooks, both LaunchAgents and the Keychain key.
