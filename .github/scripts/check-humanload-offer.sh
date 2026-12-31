@@ -14,7 +14,7 @@ origin=https://downloads.humanload.eu/macos/arm64
 cask=Casks/humanload.rb
 version=$(awk -F '"' '/^  version / {print $2}' "$cask")
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "Invalid cask version"
-grep -Fxq "  url \"$origin/#{version}/Humanload.dmg\"" "$cask" || fail "Unexpected Humanload cask URL"
+grep -Fxq "  url \"$origin/#{version}/Humanload-#{version}-arm64.dmg\"" "$cask" || fail "Unexpected Humanload cask URL"
 digest=$(shasum -a 256 "$image" | cut -d ' ' -f1)
 [[ "$digest" == "$(awk -F '"' '/^  sha256 / {print $2}' "$cask")" ]] || fail "DMG checksum mismatch"
 
@@ -39,7 +39,7 @@ offer+="/item[count(*)=5 and title and *[$ns and local-name()='version']='$versi
 offer+="[*[$ns and local-name()='shortVersionString']='$version']"
 offer+="[*[$ns and local-name()='minimumSystemVersion']='26.0']"
 offer+="/enclosure[count(@*)=4 and @type='application/octet-stream']"
-offer+="[@url='$origin/$version/Humanload.dmg' and @length='$(stat -Lf %z "$image")']"
+offer+="[@url='$origin/$version/Humanload-$version-arm64.dmg' and @length='$(stat -Lf %z "$image")']"
 signature=$(xmllint --nonet --xpath "string($offer/@*[$ns and local-name()='edSignature'])" "$feed")
 [[ -n "$signature" ]] || fail "Sparkle does not offer the Humanload $version arm64 DMG"
 key=$(plutil -extract SUPublicEDKey raw "$info")

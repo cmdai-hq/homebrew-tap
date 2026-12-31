@@ -2,7 +2,7 @@ cask "humanload" do
   version "0.11.8"
   sha256 "1e56602eecb6d9dcd27d9811614707355205e03e1a36c547c3e63126c60f6687"
 
-  url "https://downloads.humanload.eu/macos/arm64/#{version}/Humanload.dmg"
+  url "https://downloads.humanload.eu/macos/arm64/#{version}/Humanload-#{version}-arm64.dmg"
   name "Humanload"
   desc "Menu bar app for measuring the work of supervising coding agents"
   homepage "https://humanload.dev/"

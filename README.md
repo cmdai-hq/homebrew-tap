@@ -24,8 +24,9 @@ Your Evening note stays on your Mac unless you enable sync.
 If you already use the terminal Collector, [start with the migration steps](#moving-from-the-old-formula).
 Homebrew won't transfer an existing pairing automatically.
 
-**Choose one installation method.** Open the signed DMG from your invitation and drag Humanload into
-Applications, or install the same app with Homebrew. If Humanload is already in Applications, skip installation.
+**Choose one installation method.** Open the signed DMG from your invitation
+(`Humanload-X.Y.Z-arm64.dmg`, where `X.Y.Z` is the version) and drag Humanload into Applications,
+or install the same app with Homebrew. If the current version is already in Applications, skip installation.
 
 ```sh
 brew install --cask \
@@ -35,6 +36,9 @@ brew install --cask \
 Using the [full cask name](https://docs.brew.sh/Tap-Trust#installing-from-a-tap) trusts only this cask.
 Both methods install the same signed and notarized app. For a first installation, open **Humanload**
 in **Applications** to finish setup and pair your Mac. The app checks for updates through Sparkle.
+
+If you have a pre-launch build through 0.11.8, its updater cannot use the new download names.
+Quit Humanload and replace it in Applications with the new signed app from your invitation.
 
 ### Moving from the old formula
 
