@@ -4,10 +4,15 @@ on:
     branches: [main]
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
 jobs:
   test-bot:
+    # Only the full run may report the required test-bot status.
+    name: ${{ github.event.pull_request.draft && 'draft checks' || 'test-bot' }} (${{ matrix.os }})
     strategy:
       fail-fast: false
       matrix:
@@ -25,22 +30,23 @@ jobs:
           test ! -e Formula/humanload.rb
           brew trust --cask cmdai-hq/tap/humanload
           brew audit --cask cmdai-hq/tap/humanload
-      - name: Check the public download on Humanload release PRs
-        if: github.event_name == 'pull_request' && !github.event.pull_request.draft
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: |
-          set -euo pipefail
-          if git diff --quiet "$BASE_SHA" HEAD -- Casks/humanload.rb; then
-            exit 0
-          fi
-          brew install --cask cmdai-hq/tap/humanload
-          curl --fail --silent --show-error https://downloads.humanload.eu/macos/arm64/appcast.xml > "$RUNNER_TEMP/appcast.xml"
-          bash .github/scripts/check-humanload.sh /Applications/Humanload.app "$RUNNER_TEMP/appcast.xml"
-          brew uninstall --cask humanload
       - name: Audit, build from source and test changed formulae
         if: github.event_name == 'pull_request'
         run: brew test-bot --only-formulae
       - name: Strict audit of a new formula
         if: github.event_name == 'pull_request'
         run: brew audit --strict --new --online cmdai-hq/tap/busy-crew
+      - name: Check the public download on Humanload release PRs
+        if: github.event_name == 'pull_request' && !github.event.pull_request.draft
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet "$BASE_SHA" HEAD -- Casks/humanload.rb .github/scripts/; then
+            exit 0
+          fi
+          brew install --cask cmdai-hq/tap/humanload
+          curl --fail --silent --show-error https://downloads.humanload.eu/macos/arm64/appcast.xml > "$RUNNER_TEMP/appcast.xml"
+          image=$(brew --cache --cask cmdai-hq/tap/humanload)
+          bash .github/scripts/check-humanload.sh /Applications/Humanload.app "$RUNNER_TEMP/appcast.xml" "$image"
+          brew uninstall --cask humanload

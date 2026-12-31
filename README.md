@@ -21,6 +21,9 @@ Humanload is a menu bar app for **Apple silicon Macs running macOS 26 (Tahoe) or
 You need a beta invitation to pair your Mac. The Collector sends Counts after pairing.
 Your Evening note stays on your Mac unless you enable sync.
 
+If you use the terminal Collector, [follow the migration steps](#moving-from-the-old-formula)
+before opening the app.
+
 **Choose one installation method.** Open the signed DMG from your invitation and drag Humanload into
 Applications, or install the same app with Homebrew. If Humanload is already in Applications, skip installation.
 
@@ -37,10 +40,13 @@ to finish setup and pair your Mac. The app checks for updates through Sparkle.
 
 1. Switch after your last session of the day. Check that all Counts have arrived, including today's.
    If the terminal Collector is paired, run `humanload uninstall` while online. Confirm revocation and keep local history.
-2. Open Humanload. If offered, choose **Switch to App**. Pair again and choose **Only New Days**
+2. If Humanload is missing from Applications, install it using the DMG or the Homebrew command above.
+   Open Humanload and choose **Switch to App** if offered.
+3. Pair again and choose **Only New Days**
    if your earlier days are already on the service. This skips the entire pairing day, including
    later activity. Sends resume with the next day (05:00 by default).
-3. Once the app works, run `brew uninstall --formula humanload` to remove the old binary.
+4. Once the app works, run `brew uninstall --formula humanload`. Keep `--formula` even if you
+   installed the app from the DMG. It selects the old terminal binary for removal.
    Manage the Collector from the app only. Running the old CLI after switching can break pairing.
 
 ### Removing the app

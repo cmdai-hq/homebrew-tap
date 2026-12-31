@@ -13,9 +13,15 @@ cask "humanload" do
 
   app "Humanload.app"
 
+  uninstall quit: "eu.humanload.app"
+
   caveats <<~EOS
-    Open Humanload from /Applications to set up or transfer your Collector.
+    If you used the old formula, follow the migration steps in the tap README
+    before opening Humanload. Once the app works, remove the old binary with
+      brew uninstall --formula humanload
+
+    Open Humanload from /Applications to finish setup.
     Before uninstalling this cask, choose Remove Humanload in the app and
-    finish removal while online.
+    finish removal while online. Then quit the app.
   EOS
 end
