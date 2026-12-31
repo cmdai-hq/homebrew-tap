@@ -38,6 +38,7 @@ brew install --cask \
 Using the [full cask name](https://docs.brew.sh/Tap-Trust#installing-from-a-tap) trusts only this cask.
 Both methods install the same signed and notarized app. For a first installation, open **Humanload**
 in **Applications** to finish setup and pair your Mac.
+macOS asks you to confirm the first time you open it: choose **Open**.
 
 ### Updating the app
 
