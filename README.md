@@ -21,8 +21,8 @@ Humanload is a menu bar app for **Apple silicon Macs running macOS 26 (Tahoe) or
 You need a beta invitation to pair your Mac. The Collector sends Counts after pairing.
 Your Evening note stays on your Mac unless you enable sync.
 
-If you use the terminal Collector, [follow the migration steps](#moving-from-the-old-formula)
-before opening the app.
+If you already use the terminal Collector, [start with the migration steps](#moving-from-the-old-formula).
+Homebrew won't transfer an existing pairing automatically.
 
 **Choose one installation method.** Open the signed DMG from your invitation and drag Humanload into
 Applications, or install the same app with Homebrew. If Humanload is already in Applications, skip installation.
@@ -33,24 +33,36 @@ brew install --cask \
 ```
 
 Using the [full cask name](https://docs.brew.sh/Tap-Trust#installing-from-a-tap) trusts only this cask.
-Both methods install the same signed and notarized app. Open **Humanload** in **Applications**
-to finish setup and pair your Mac. The app checks for updates through Sparkle.
+Both methods install the same signed and notarized app. For a first installation, open **Humanload**
+in **Applications** to finish setup and pair your Mac. The app checks for updates through Sparkle.
 
 ### Moving from the old formula
 
-1. Switch after your last session of the day. Check that all Counts have arrived, including today's.
-   If the terminal Collector is paired, run `humanload uninstall` while online. Confirm revocation and keep local history.
-2. If Humanload is missing from Applications, install it using the DMG or the Homebrew command above.
-   Open Humanload and choose **Switch to App** if offered.
-3. Pair again and choose **Only New Days**
-   if your earlier days are already on the service. This skips the entire pairing day, including
-   later activity. Sends resume with the next day (05:00 by default).
-4. Once the app works, run `brew uninstall --formula humanload`. Keep `--formula` even if you
-   installed the app from the DMG. It selects the old terminal binary for removal.
+**On an Intel Mac, stop here.** The app requires Apple silicon. Keep your current installation
+and contact the person who invited you before making any changes.
+
+1. Install Humanload in Applications using the DMG or Homebrew above. **Leave the app closed.**
+   If installation fails, keep the terminal Collector running.
+2. After your last session of the day, check that all Counts have arrived, including today's changes.
+   **Stop if anything is pending.**
+3. If the terminal Collector is paired, run `humanload uninstall` while online.
+   If it cannot revoke this Mac, answer **No** to removing it anyway and retry later.
+   Answer **No** when asked to erase local data. Continue only after revocation is confirmed.
+4. Open Humanload from Applications. Choose **Switch to App** if offered.
+   Reopen the app if interrupted. Pair again and choose **Only New Days** if all earlier Counts
+   have arrived. This skips the entire pairing day, including later activity.
+   Sends resume with the next day (05:00 by default).
+5. Once the app works, run `brew uninstall --formula humanload` to remove the old terminal binary.
+   Keep `--formula` even if you installed the app from the DMG.
    Manage the Collector from the app only. Running the old CLI after switching can break pairing.
 
 ### Removing the app
 
-Choose **Remove Humanload** in the menu bar and finish removal while online to revoke the pairing
-and remove the hooks and background jobs. Quit the app. For a Homebrew install,
-run `brew uninstall --cask humanload`. For a manual install, move the app to the Trash.
+Choose **Remove Humanload…** in the menu bar and finish removal while online.
+This revokes the pairing and removes the hooks and background jobs. Homebrew alone cannot do this.
+If removal fails, retry it before continuing. Once it succeeds, quit the app.
+
+- Homebrew install — run `brew uninstall --cask humanload`.
+- Manual install — move Humanload from Applications to the Trash.
+
+Your local history stays on this Mac.

@@ -28,8 +28,14 @@ jobs:
       - name: Audit the Humanload cask
         run: |
           test ! -e Formula/humanload.rb
+          # The CLI must stay available until the user revokes its pairing.
+          if test -f tap_migrations.json; then
+            ruby -rjson -e 'abort "Humanload requires manual transfer" if JSON.parse(File.read("tap_migrations.json")).key?("humanload")'
+          fi
           brew trust --cask cmdai-hq/tap/humanload
           brew audit --cask cmdai-hq/tap/humanload
+      - name: Test signed Humanload offers offline
+        run: swift .github/scripts/test-humanload.swift
       - name: Audit, build from source and test changed formulae
         if: github.event_name == 'pull_request'
         run: brew test-bot --only-formulae
@@ -42,7 +48,7 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           set -euo pipefail
-          if git diff --quiet "$BASE_SHA" HEAD -- Casks/humanload.rb .github/scripts/; then
+          if git diff --quiet "$BASE_SHA" HEAD -- Casks/humanload.rb .github/scripts/ .github/workflows/tests.yml; then
             exit 0
           fi
           brew install --cask cmdai-hq/tap/humanload
