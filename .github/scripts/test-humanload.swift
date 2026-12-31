@@ -15,11 +15,11 @@ let origin = "https://downloads.humanload.eu/macos/arm64"
 let image = Data("Synthetic image".utf8)
 let digest = SHA256.hash(data: image).map { String(format: "%02x", $0) }.joined()
 let signature = try key.signature(for: image).base64EncodedString()
-try image.write(to: dir.appendingPathComponent("Humanload.dmg"))
+try image.write(to: dir.appendingPathComponent("Humanload-1.2.3-arm64.dmg"))
 let cask = """
   version "1.2.3"
   sha256 "\(digest)"
-  url "\(origin)/#{version}/Humanload.dmg"
+  url "\(origin)/#{version}/Humanload-#{version}-arm64.dmg"
 """
 let xml = """
 <rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
@@ -27,7 +27,7 @@ let xml = """
 <item><title>Humanload 1.2.3</title><sparkle:version>1.2.3</sparkle:version>
 <sparkle:shortVersionString>1.2.3</sparkle:shortVersionString>
 <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-<enclosure url="\(origin)/1.2.3/Humanload.dmg" length="\(image.count)"
+<enclosure url="\(origin)/1.2.3/Humanload-1.2.3-arm64.dmg" length="\(image.count)"
  type="application/octet-stream" sparkle:edSignature="\(signature)"/></item></channel></rss>
 """
 
@@ -55,7 +55,7 @@ func check(_ name: String, _ feed: String, build: String = "1.2.3", recipe: Stri
     try Data(feed.utf8).write(to: dir.appendingPathComponent("appcast.xml"))
     let process = Process()
     process.executableURL = URL(fileURLWithPath: "/bin/bash")
-    process.arguments = [checker.path, "Info.plist", "appcast.xml", "Humanload.dmg"]
+    process.arguments = [checker.path, "Info.plist", "appcast.xml", "Humanload-1.2.3-arm64.dmg"]
     process.currentDirectoryURL = dir
     let errors = Pipe()
     process.standardError = errors
@@ -83,6 +83,9 @@ for (name, from, to) in [
     ("upper OS limit", "<item>", "<item><sparkle:maximumSystemVersion>26</sparkle:maximumSystemVersion>"),
     ("duplicate version", "<item>", "<item><sparkle:version>1.0</sparkle:version>"),
     ("wrong size", "length=\"\(image.count)\"", "length=\"1\""),
+    ("old name", "Humanload-1.2.3-arm64.dmg", "Humanload.dmg"),
+    ("wrong image version", "Humanload-1.2.3-arm64.dmg", "Humanload-1.2.4-arm64.dmg"),
+    ("wrong image architecture", "Humanload-1.2.3-arm64.dmg", "Humanload-1.2.3-x86_64.dmg"),
     ("wrong URL", "/1.2.3/", "/1.2.4/"),
     ("missing signature", "sparkle:edSignature=\"\(signature)\"", "")
 ] {

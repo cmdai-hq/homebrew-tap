@@ -26,8 +26,9 @@ Homebrew won't transfer an existing pairing automatically.
 
 Already using Humanload.app? [Update the installed app](#updating-the-app).
 
-**Choose one installation method.** Open the signed DMG from your invitation and drag Humanload into
-Applications, or use the following command once your invitation confirms Homebrew is available.
+**Choose one installation method.** Open the signed DMG from your invitation
+(`Humanload-X.Y.Z-arm64.dmg`, where `X.Y.Z` is the version) and drag Humanload into Applications,
+or use the following command once your invitation confirms Homebrew is available.
 
 ```sh
 brew install --cask \
