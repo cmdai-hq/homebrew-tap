@@ -1,6 +1,6 @@
 cask "humanload" do
-  version "0.11.7"
-  sha256 "9842554f5ce6202fced674e1a27c19bbffd3acf76ee8606ba612767f18b1dcd3"
+  version "0.11.8"
+  sha256 "1e56602eecb6d9dcd27d9811614707355205e03e1a36c547c3e63126c60f6687"
 
   url "https://downloads.humanload.eu/macos/arm64/#{version}/Humanload.dmg"
   name "Humanload"
