@@ -41,13 +41,10 @@ in **Applications** to finish setup and pair your Mac.
 
 ### Updating the app
 
-**Versions through 0.11.8 require one manual update.** Their updater cannot use the new
-download filenames. Use the replacement steps below with the signed DMG from the beta team.
-
 After pairing, both the DMG and Homebrew installs check for updates through Sparkle.
 Choose **Check for Updates…** in the Humanload menu when available.
 
-To update manually with a newer signed DMG from the beta team, choose **Quit Humanload**.
+If you installed from a DMG and the beta team gives you a newer signed DMG, choose **Quit Humanload**.
 Open the new DMG, drag Humanload to **Applications** in the Finder sidebar and choose **Replace**.
 Eject the disk image and reopen Humanload from **Applications**. Your pairing stays in place.
 Skip the formula migration below. **Remove Humanload…** would revoke your pairing.
